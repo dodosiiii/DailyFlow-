@@ -8,10 +8,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.LocalFireDepartment
-import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -154,17 +151,35 @@ fun HabitCard(
                     SuggestionChip(
                         onClick = {},
                         label = { Text(habit.category) },
+                        icon = {
+                            val catIcon = when (habit.category) {
+                                "Santé" -> Icons.Rounded.Favorite
+                                "Mental" -> Icons.Rounded.SelfImprovement
+                                "Productivité" -> Icons.Rounded.FlashOn
+                                "Sport" -> Icons.Rounded.DirectionsRun
+                                else -> Icons.Rounded.Category
+                            }
+                            Icon(catIcon, contentDescription = null, modifier = Modifier.size(14.dp))
+                        },
                         colors = SuggestionChipDefaults.suggestionChipColors(
                             containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f),
                             labelColor = MaterialTheme.colorScheme.primary
                         )
                     )
+                    val priorityColor = when (habit.priority) {
+                        "Haute" -> Color(0xFFEF4444)
+                        "Moyenne" -> Color(0xFFF59E0B)
+                        else -> Color(0xFF3B82F6)
+                    }
                     SuggestionChip(
                         onClick = {},
-                        label = { Text("Priorité: ${habit.priority}") },
+                        label = { Text(habit.priority) },
+                        icon = {
+                            Icon(Icons.Rounded.Flag, contentDescription = null, tint = priorityColor, modifier = Modifier.size(14.dp))
+                        },
                         colors = SuggestionChipDefaults.suggestionChipColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                            labelColor = MaterialTheme.colorScheme.onSurfaceVariant
+                            containerColor = priorityColor.copy(alpha = 0.1f),
+                            labelColor = priorityColor
                         )
                     )
                 }

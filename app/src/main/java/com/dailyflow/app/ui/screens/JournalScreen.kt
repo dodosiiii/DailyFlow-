@@ -15,6 +15,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -182,6 +183,15 @@ fun JournalScreen(viewModel: MainViewModel) {
                         else -> "😐"
                     }
 
+                    val moodColor = when (entry.mood) {
+                        "Awful" -> Color(0xFFEF4444)
+                        "Bad" -> Color(0xFFF97316)
+                        "Okay" -> Color(0xFFEAB308)
+                        "Good" -> Color(0xFF22C55E)
+                        "Excellent" -> Color(0xFF06B6D4)
+                        else -> Color(0xFF94A3B8)
+                    }
+
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -189,43 +199,53 @@ fun JournalScreen(viewModel: MainViewModel) {
                         shape = RoundedCornerShape(16.dp),
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                     ) {
-                        Column(modifier = Modifier.padding(16.dp)) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(text = emoji, fontSize = 24.sp)
-                                    Spacer(modifier = Modifier.width(12.dp))
-                                    Column {
-                                        Text(
-                                            text = formattedDate,
-                                            fontWeight = FontWeight.Bold,
-                                            fontSize = 14.sp
-                                        )
-                                        Text(
-                                            text = entry.mood,
-                                            fontSize = 11.sp,
-                                            color = MaterialTheme.colorScheme.primary
+                        Row(modifier = Modifier.height(IntrinsicSize.Min)) {
+                            // Left accent color bar representing mood
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxHeight()
+                                    .width(6.dp)
+                                    .background(moodColor)
+                            )
+                            Column(modifier = Modifier.padding(16.dp).weight(1f)) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text(text = emoji, fontSize = 24.sp)
+                                        Spacer(modifier = Modifier.width(12.dp))
+                                        Column {
+                                            Text(
+                                                text = formattedDate,
+                                                fontWeight = FontWeight.Bold,
+                                                fontSize = 14.sp
+                                            )
+                                            Text(
+                                                text = entry.mood,
+                                                fontSize = 11.sp,
+                                                color = moodColor,
+                                                fontWeight = FontWeight.Bold
+                                            )
+                                        }
+                                    }
+                                    IconButton(onClick = { viewModel.deleteJournal(entry) }) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.Delete,
+                                            contentDescription = "Supprimer la note",
+                                            tint = MaterialTheme.colorScheme.error.copy(alpha = 0.6f)
                                         )
                                     }
                                 }
-                                IconButton(onClick = { viewModel.deleteJournal(entry) }) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.Delete,
-                                        contentDescription = "Supprimer la note",
-                                        tint = MaterialTheme.colorScheme.error.copy(alpha = 0.6f)
+                                if (entry.note.isNotBlank()) {
+                                    Spacer(modifier = Modifier.height(10.dp))
+                                    Text(
+                                        text = entry.note,
+                                        fontSize = 13.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
-                            }
-                            if (entry.note.isNotBlank()) {
-                                Spacer(modifier = Modifier.height(10.dp))
-                                Text(
-                                    text = entry.note,
-                                    fontSize = 13.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
                             }
                         }
                     }

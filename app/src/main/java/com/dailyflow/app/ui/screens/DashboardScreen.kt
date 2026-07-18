@@ -148,17 +148,16 @@ fun DashboardScreen(viewModel: MainViewModel) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(24.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
                 ) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
                             .background(
-                                Brush.verticalGradient(
+                                Brush.horizontalGradient(
                                     colors = listOf(
-                                        MaterialTheme.colorScheme.primary.copy(alpha = 0.05f),
-                                        MaterialTheme.colorScheme.surface
+                                        Color(0xFF0D9488), // Teal 600
+                                        Color(0xFF4F46E5)  // Indigo 600
                                     )
                                 )
                             )
@@ -173,18 +172,19 @@ fun DashboardScreen(viewModel: MainViewModel) {
                                 Text(
                                     text = "Aperçu de la journée",
                                     style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color.White
                                 )
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Text(
                                     text = "Habitudes : $completedHabits/$totalHabits complétées",
                                     fontSize = 13.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    color = Color.White.copy(alpha = 0.85f)
                                 )
                                 Text(
                                     text = "Tâches : $completedTasks/$totalTasks faites",
                                     fontSize = 13.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    color = Color.White.copy(alpha = 0.85f)
                                 )
                             }
 
@@ -196,18 +196,18 @@ fun DashboardScreen(viewModel: MainViewModel) {
                                     .weight(0.8f)
                             ) {
                                 CircularProgressIndicator(
-                                    progress = habitProgress,
+                                    progress = { habitProgress },
                                     modifier = Modifier.size(76.dp),
                                     strokeWidth = 8.dp,
-                                    color = MaterialTheme.colorScheme.primary,
-                                    trackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)
+                                    color = Color.White,
+                                    trackColor = Color.White.copy(alpha = 0.2f)
                                 )
                                 CircularProgressIndicator(
-                                    progress = taskProgress,
+                                    progress = { taskProgress },
                                     modifier = Modifier.size(52.dp),
                                     strokeWidth = 6.dp,
-                                    color = MaterialTheme.colorScheme.secondary,
-                                    trackColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.1f)
+                                    color = Color(0xFF38BDF8), // Sky blue accent
+                                    trackColor = Color(0xFF38BDF8).copy(alpha = 0.2f)
                                 )
                             }
                         }
